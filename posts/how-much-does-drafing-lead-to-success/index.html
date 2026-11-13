@@ -9,7 +9,7 @@
 <meta name="author" content="Mark Dimon">
 <meta name="dcterms.date" content="2026-11-13">
 
-<title>CHANGE THIS TO BE THE TITLE OF YOUR POST – Mark Dimon’s sports site</title>
+<title>How much does drafting well lead to success? – Mark Dimon’s sports site</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -133,8 +133,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../about.html"> 
-<span class="menu-text">About</span></a>
+    <span class="nav-link">
+<span class="menu-text">about.qmd</span>
+    </span>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -148,7 +149,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default page-columns page-full">
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
-      <h1 class="title">CHANGE THIS TO BE THE TITLE OF YOUR POST</h1>
+      <h1 class="title">How much does drafting well lead to success?</h1>
                                 <div class="quarto-categories">
                 <div class="quarto-category">drafting</div>
                 <div class="quarto-category">seasons</div>
@@ -189,25 +190,1062 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
-<p>Hello!!! This is a test post.</p>
+<p>The NFL Draft is one of the most important times in the NFL calendar. Every spring, all 32 teams prepare for three days of the most important roster construction that sets them up for success or failure in the coming years. From the 2020 to 2025 NFL Drafts, many talented players have entered the league in those drafts.</p>
+<p>Many people claim the NFL Draft is a crapshoot because the talent gap between the NFL and college football is so vast that players translating from the college game to the pro game face enormous uncertainty, no matter what round they are taken.</p>
+<p>What truly matters is what teams do with players and how they develop them into the talent professional players they can become. The prime example is that the number 1 pick in the 2000 draft, Courtney Brown, was out of the league before 2006, while the 199th pick of the draft became the greatest of all time, Tom Brady.</p>
+<p>The question is: which teams have been the best drafters in the last 5 full seasons from 2020 to 2025? The NFL went through a very interesting time during this period, with the coronavirus pandemic affecting the scouting of the 2020 and 2021 drafts. The 2021 NFL Draft, in particular,s was a very unique one, as the 2020 college football season had a lot of strangeness to it, and many highly rated prospects did not translate well to the NFL, such as Zach Wilson and Trey Lance.</p>
+<p>The two teams with the best drafting in the past 5 years turn out to be very familiar with each other.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gt)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggrepel)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>draft2020 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"2020NFLDraftClass.csv"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">draftyear =</span> <span class="dv">2020</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>draft2021 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"2021NFLDraftClass.csv"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">draftyear =</span> <span class="dv">2021</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>draft2022 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"2022NFLDraftClass.csv"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">draftyear =</span> <span class="dv">2022</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>draft2023 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"2023NFLDraftClass.csv"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">draftyear =</span> <span class="dv">2023</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>draft2024 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"2024NFLDraftClass.csv"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">draftyear =</span> <span class="dv">2024</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>draft2025<span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"2025NFLDraftClass.csv"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">draftyear =</span> <span class="dv">2025</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>draftedplayers <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(draft2020, draft2021, draft2022, draft2023, draft2024, draft2025)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>dravplayers <span class="ot">&lt;-</span> draftedplayers <span class="sc">|&gt;</span> </span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"GNB"</span>, <span class="st">"GB"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"TAM"</span>, <span class="st">"TB"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"SFO"</span>, <span class="st">"SF"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"NWE"</span>, <span class="st">"NE"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"KAN"</span>, <span class="st">"KC"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"NOR"</span>, <span class="st">"NO"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"LVR"</span>, <span class="st">"LV"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(Tm, Player, DrAV, draftyear) <span class="sc">|&gt;</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Tm) <span class="sc">|&gt;</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">DrAV =</span> <span class="fu">replace_na</span>(DrAV,<span class="dv">0</span>))</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>teamDrAV <span class="ot">&lt;-</span> dravplayers <span class="sc">|&gt;</span> </span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(Tm, DrAV) <span class="sc">|&gt;</span> </span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Tm) <span class="sc">|&gt;</span> </span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">TotalDrAV =</span> <span class="fu">sum</span>(DrAV)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>CombinedDrAV <span class="ot">&lt;-</span> <span class="fu">merge</span>(dravplayers, teamDrAV, <span class="at">all =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> </span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">data=</span>CombinedDrAV, <span class="fu">aes</span>(<span class="at">x=</span><span class="fu">reorder</span>(Tm, TotalDrAV), <span class="at">weight=</span>DrAV, <span class="at">fill=</span><span class="fu">as.factor</span>(draftyear))) <span class="sc">+</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>    <span class="at">name =</span> <span class="st">"Year drafted"</span>, </span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#0700C4"</span>, <span class="st">"#0000FF"</span>, <span class="st">"#0052FF"</span>, <span class="st">"#007AFF"</span>, <span class="st">"#00A3FF"</span>, <span class="st">"#00CCFF"</span>), </span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"2020"</span>,<span class="st">"2021"</span>,<span class="st">"2022"</span>,<span class="st">"2023"</span>,<span class="st">"2024"</span>,<span class="st">"2025"</span>)</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>    <span class="at">x=</span><span class="st">""</span>, </span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>    <span class="at">y=</span><span class="st">"Approxamte value created for drafted team"</span>, </span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>    <span class="at">title=</span><span class="st">"The Packers and Lions have acquired the most draft value in the 2020 to 2025 drafts"</span>, </span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle=</span><span class="st">"Green Bay and Detroit have had a talent for drafting comapared to everybody else in the league."</span>, </span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption=</span><span class="st">"Source: Pro Football Reference | By Mark Dimon"</span></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span> </span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">11</span>, <span class="at">face =</span> <span class="st">"bold"</span>),</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">10</span>), </span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.subtitle =</span> <span class="fu">element_text</span>(<span class="at">size=</span><span class="dv">10</span>), </span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title.position =</span> <span class="st">"plot"</span></span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>  ) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-stderr">
-<pre><code>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
-✔ dplyr     1.2.1     ✔ readr     2.2.0
-✔ forcats   1.0.1     ✔ stringr   1.6.0
-✔ ggplot2   4.0.3     ✔ tibble    3.3.1
-✔ lubridate 1.9.5     ✔ tidyr     1.3.2
-✔ purrr     1.2.2     
-── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
-✖ dplyr::filter() masks stats::filter()
-✖ dplyr::lag()    masks stats::lag()
-ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
 </div>
 </div>
+</div>
+<p>The Green Bay Packers and Detroit Lions have acquired more talent from the 2020 to 2025 drafts than any other teams in the National Football League. Both teams have developed their draftees with care and have done a splendid job.</p>
+<p>There is an obvious link between a team drafting well and that team having on-field success, but how much success have the two best drafting teams had in that time span?</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gt)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggrepel)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>draft2020 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"2020NFLDraftClass.csv"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">draftyear =</span> <span class="dv">2020</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>draft2021 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"2021NFLDraftClass.csv"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">draftyear =</span> <span class="dv">2021</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>draft2022 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"2022NFLDraftClass.csv"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">draftyear =</span> <span class="dv">2022</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>draft2023 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"2023NFLDraftClass.csv"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">draftyear =</span> <span class="dv">2023</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>draft2024 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"2024NFLDraftClass.csv"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">draftyear =</span> <span class="dv">2024</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>draft2025<span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"2025NFLDraftClass.csv"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">draftyear =</span> <span class="dv">2025</span>)</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>draftedplayers <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(draft2020, draft2021, draft2022, draft2023, draft2024, draft2025)</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>tabledravplayers <span class="ot">&lt;-</span> draftedplayers <span class="sc">|&gt;</span> </span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"GNB"</span>, <span class="st">"Green Bay Packers"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"MIN"</span>, <span class="st">"Minnesota Vikings"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"DET"</span>, <span class="st">"Detroit Lions"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"CHI"</span>, <span class="st">"Chicago Bears"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"TAM"</span>, <span class="st">"Tampa Bay Buccaneers"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"NOR"</span>, <span class="st">"New Orleans Saints"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"CAR"</span>, <span class="st">"Carolina Panthers"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"ATL"</span>, <span class="st">"Atlanta Falcons"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"SFO"</span>, <span class="st">"San Francisco 49ers"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"SEA"</span>, <span class="st">"Seattle Seahawks"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"ARI"</span>, <span class="st">"Arizona Cardinals"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"LAR"</span>, <span class="st">"Los Angeles Rams"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"PHI"</span>, <span class="st">"Philadelphia Eagles"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"WAS"</span>, <span class="st">"Washington Commanders"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"DAL"</span>, <span class="st">"Dallas Cowboys"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"NYG"</span>, <span class="st">"New York Giants"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"NWE"</span>, <span class="st">"New England Patriots"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"MIA"</span>, <span class="st">"Miami Dolphins"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"NYJ"</span>, <span class="st">"New York Jets"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"BUF"</span>, <span class="st">"Buffalo Bills"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"KAN"</span>, <span class="st">"Kansas City Chiefs"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"LVR"</span>, <span class="st">"Las Vegas Raiders"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"LAC"</span>, <span class="st">"Los Angeles Chargers"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"DEN"</span>, <span class="st">"Denver Broncos"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"HOU"</span>, <span class="st">"Houston Texans"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"JAX"</span>, <span class="st">"Jacksonville Jaguars"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"IND"</span>, <span class="st">"Indianapolis Colts"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"TEN"</span>, <span class="st">"Tennessee Titans"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"CIN"</span>, <span class="st">"Cincinnati Bengals"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"PIT"</span>, <span class="st">"Pittsburgh Steelers"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"BAL"</span>, <span class="st">"Baltimore Ravens"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"CLE"</span>, <span class="st">"Cleveland Browns"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(Tm, Player, DrAV, draftyear) <span class="sc">|&gt;</span></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Tm) <span class="sc">|&gt;</span></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">DrAV =</span> <span class="fu">replace_na</span>(DrAV,<span class="dv">0</span>))</span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>tableteamDrAV <span class="ot">&lt;-</span> tabledravplayers <span class="sc">|&gt;</span> </span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(Tm, DrAV) <span class="sc">|&gt;</span> </span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Tm) <span class="sc">|&gt;</span> </span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>    <span class="at">TotalDrAV =</span> <span class="fu">sum</span>(DrAV)</span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>tableCombinedDrAV <span class="ot">&lt;-</span> <span class="fu">merge</span>(tabledravplayers, tableteamDrAV, <span class="at">all =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>standings2020 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"2020NFLStandings.csv"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"Football Team"</span>, <span class="st">"Commanders"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>standings2021 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"2021NFLStandings.csv"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Tm =</span> <span class="fu">gsub</span>(<span class="st">"Football Team"</span>, <span class="st">"Commanders"</span>, Tm, <span class="at">fixed =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>standings2022 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"2022NFLStandings.csv"</span>) </span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>standings2023 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"2023NFLStandings.csv"</span>) </span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a>standings2024 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"2024NFLStandings.csv"</span>) </span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a>standings2025 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"2025NFLStandings.csv"</span>)  </span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a>completestandings <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(standings2020, standings2021, standings2022, standings2023, standings2024, standings2025)</span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>totalstandings <span class="ot">&lt;-</span> completestandings <span class="sc">|&gt;</span> </span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(Tm, W, L, T) <span class="sc">|&gt;</span></span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Tm) <span class="sc">|&gt;</span> </span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a>    <span class="at">W =</span> <span class="fu">sum</span>(W),</span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a>    <span class="at">L =</span> <span class="fu">sum</span>(L),</span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a>    <span class="at">T =</span> <span class="fu">sum</span>(T, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a>  ) </span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a>tableDrAVStandings <span class="ot">&lt;-</span> <span class="fu">merge</span>(tableCombinedDrAV, totalstandings, <span class="at">all =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(Tm,W,L,T,TotalDrAV) <span class="sc">|&gt;</span> </span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unique</span>()</span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a>tableDrAVStandings <span class="sc">|&gt;</span></span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(W)) <span class="sc">|&gt;</span> </span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_label</span>(</span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a>    <span class="at">Tm =</span> <span class="st">"Team"</span>,</span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a>    <span class="at">W =</span> <span class="st">"W"</span>,</span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a>    <span class="at">L =</span> <span class="st">"L"</span>,</span>
+<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a>    <span class="at">T =</span> <span class="st">"T"</span>,</span>
+<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a>    <span class="at">TotalDrAV =</span> <span class="st">" Total Draft Value"</span></span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_header</span>(</span>
+<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"The Packers and Lions drafting has led to sucess to team success"</span>,</span>
+<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Green Bay and Detroit are not on top of the league but they still have better than many other teams."</span>) <span class="sc">|&gt;</span> <span class="fu">tab_style</span>(</span>
+<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a>      <span class="at">style =</span> <span class="fu">cell_text</span>(<span class="at">color =</span> <span class="st">"black"</span>, <span class="at">weight =</span> <span class="st">"bold"</span>, <span class="at">align =</span> <span class="st">"left"</span>),</span>
+<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a>      <span class="at">locations =</span> <span class="fu">cells_title</span>(<span class="st">"title"</span>)</span>
+<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span> <span class="fu">tab_style</span>(</span>
+<span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a>      <span class="at">style =</span> <span class="fu">cell_text</span>(<span class="at">color =</span> <span class="st">"black"</span>, <span class="at">align =</span> <span class="st">"left"</span>),</span>
+<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a>      <span class="at">locations =</span> <span class="fu">cells_title</span>(<span class="st">"subtitle"</span>)</span>
+<span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span> </span>
+<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_source_note</span>(</span>
+<span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a>    <span class="at">source_note =</span> <span class="fu">md</span>(<span class="st">"**By:** Mark Dimon  |  **Source:** Pro Football Reference"</span>)</span>
+<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_style</span>(</span>
+<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a>    <span class="at">locations =</span> <span class="fu">cells_column_labels</span>(<span class="at">columns =</span> <span class="fu">everything</span>()),</span>
+<span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a>    <span class="at">style =</span> <span class="fu">list</span>(</span>
+<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a>      <span class="fu">cell_borders</span>(<span class="at">sides =</span> <span class="st">"bottom"</span>, <span class="at">weight =</span> <span class="fu">px</span>(<span class="dv">3</span>)),</span>
+<span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a>      <span class="fu">cell_text</span>(<span class="at">weight =</span> <span class="st">"bold"</span>, <span class="at">size=</span><span class="dv">12</span>)</span>
+<span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a>  <span class="fu">opt_row_striping</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb2-130"><a href="#cb2-130" aria-hidden="true" tabindex="-1"></a>  <span class="fu">opt_table_lines</span>(<span class="st">"none"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_style</span>(</span>
+<span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a>    <span class="at">style =</span> <span class="fu">list</span>(</span>
+<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a>      <span class="fu">cell_fill</span>(<span class="at">color =</span> <span class="st">"#203731"</span>),</span>
+<span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a>      <span class="fu">cell_text</span>(<span class="at">color =</span> <span class="st">"white"</span>)</span>
+<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a>    <span class="at">locations =</span> <span class="fu">cells_body</span>(</span>
+<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a>      <span class="at">rows =</span> Tm <span class="sc">==</span> <span class="st">"Green Bay Packers"</span>)</span>
+<span id="cb2-138"><a href="#cb2-138" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb2-139"><a href="#cb2-139" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_style</span>(</span>
+<span id="cb2-140"><a href="#cb2-140" aria-hidden="true" tabindex="-1"></a>    <span class="at">style =</span> <span class="fu">list</span>(</span>
+<span id="cb2-141"><a href="#cb2-141" aria-hidden="true" tabindex="-1"></a>      <span class="fu">cell_fill</span>(<span class="at">color =</span> <span class="st">"#0076B6"</span>),</span>
+<span id="cb2-142"><a href="#cb2-142" aria-hidden="true" tabindex="-1"></a>      <span class="fu">cell_text</span>(<span class="at">color =</span> <span class="st">"white"</span>)</span>
+<span id="cb2-143"><a href="#cb2-143" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb2-144"><a href="#cb2-144" aria-hidden="true" tabindex="-1"></a>    <span class="at">locations =</span> <span class="fu">cells_body</span>(</span>
+<span id="cb2-145"><a href="#cb2-145" aria-hidden="true" tabindex="-1"></a>      <span class="at">rows =</span> Tm <span class="sc">==</span> <span class="st">"Detroit Lions"</span>)</span>
+<span id="cb2-146"><a href="#cb2-146" aria-hidden="true" tabindex="-1"></a>  ) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="gcgyytljvg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#gcgyytljvg table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#gcgyytljvg thead, #gcgyytljvg tbody, #gcgyytljvg tfoot, #gcgyytljvg tr, #gcgyytljvg td, #gcgyytljvg th {
+  border-style: none;
+}
+
+#gcgyytljvg p {
+  margin: 0;
+  padding: 0;
+}
+
+#gcgyytljvg .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#gcgyytljvg .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#gcgyytljvg .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#gcgyytljvg .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#gcgyytljvg .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#gcgyytljvg .gt_bottom_border {
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#gcgyytljvg .gt_col_headings {
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#gcgyytljvg .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#gcgyytljvg .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#gcgyytljvg .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#gcgyytljvg .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#gcgyytljvg .gt_column_spanner {
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#gcgyytljvg .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#gcgyytljvg .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#gcgyytljvg .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#gcgyytljvg .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#gcgyytljvg .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#gcgyytljvg .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: none;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#gcgyytljvg .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#gcgyytljvg .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#gcgyytljvg .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#gcgyytljvg .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#gcgyytljvg .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#gcgyytljvg .gt_first_summary_row {
+  border-top-style: none;
+  border-top-color: #D3D3D3;
+}
+
+#gcgyytljvg .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#gcgyytljvg .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#gcgyytljvg .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#gcgyytljvg .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: none;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#gcgyytljvg .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: none;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#gcgyytljvg .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#gcgyytljvg .gt_table_body {
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#gcgyytljvg .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#gcgyytljvg .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#gcgyytljvg .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#gcgyytljvg .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#gcgyytljvg .gt_left {
+  text-align: left;
+}
+
+#gcgyytljvg .gt_center {
+  text-align: center;
+}
+
+#gcgyytljvg .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#gcgyytljvg .gt_font_normal {
+  font-weight: normal;
+}
+
+#gcgyytljvg .gt_font_bold {
+  font-weight: bold;
+}
+
+#gcgyytljvg .gt_font_italic {
+  font-style: italic;
+}
+
+#gcgyytljvg .gt_super {
+  font-size: 65%;
+}
+
+#gcgyytljvg .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#gcgyytljvg .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#gcgyytljvg .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#gcgyytljvg .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#gcgyytljvg .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#gcgyytljvg .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#gcgyytljvg .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#gcgyytljvg .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#gcgyytljvg div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_heading header">
+<td colspan="5" class="gt_heading gt_title gt_font_normal" style="text-align: left; color: #000000; font-weight: bold;">The Packers and Lions drafting has led to sucess to team success</td>
+</tr>
+<tr class="gt_heading even">
+<td colspan="5" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border" style="text-align: left; color: #000000;">Green Bay and Detroit are not on top of the league but they still have better than many other teams.</td>
+</tr>
+<tr class="gt_col_headings header">
+<th id="Tm" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="border-bottom-width: 3px; border-bottom-style: solid; border-bottom-color: #000000; font-size: 12; font-weight: bold" scope="col">Team</th>
+<th id="W" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="border-bottom-width: 3px; border-bottom-style: solid; border-bottom-color: #000000; font-size: 12; font-weight: bold" scope="col">W</th>
+<th id="L" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="border-bottom-width: 3px; border-bottom-style: solid; border-bottom-color: #000000; font-size: 12; font-weight: bold" scope="col">L</th>
+<th id="T" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="border-bottom-width: 3px; border-bottom-style: solid; border-bottom-color: #000000; font-size: 12; font-weight: bold" scope="col">T</th>
+<th id="TotalDrAV" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="border-bottom-width: 3px; border-bottom-style: solid; border-bottom-color: #000000; font-size: 12; font-weight: bold" scope="col">Total Draft Value</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Tm">Buffalo Bills</td>
+<td class="gt_row gt_right" headers="W">73</td>
+<td class="gt_row gt_right" headers="L">27</td>
+<td class="gt_row gt_right" headers="T">0</td>
+<td class="gt_row gt_right" headers="TotalDrAV">403</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Tm">Kansas City Chiefs</td>
+<td class="gt_row gt_right gt_striped" headers="W">72</td>
+<td class="gt_row gt_right gt_striped" headers="L">29</td>
+<td class="gt_row gt_right gt_striped" headers="T">0</td>
+<td class="gt_row gt_right gt_striped" headers="TotalDrAV">450</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Tm" style="background-color: #203731; color: #FFFFFF">Green Bay Packers</td>
+<td class="gt_row gt_right" headers="W" style="background-color: #203731; color: #FFFFFF">63</td>
+<td class="gt_row gt_right" headers="L" style="background-color: #203731; color: #FFFFFF">37</td>
+<td class="gt_row gt_right" headers="T" style="background-color: #203731; color: #FFFFFF">1</td>
+<td class="gt_row gt_right" headers="TotalDrAV" style="background-color: #203731; color: #FFFFFF">495</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Tm">Philadelphia Eagles</td>
+<td class="gt_row gt_right gt_striped" headers="W">63</td>
+<td class="gt_row gt_right gt_striped" headers="L">37</td>
+<td class="gt_row gt_right gt_striped" headers="T">1</td>
+<td class="gt_row gt_right gt_striped" headers="TotalDrAV">435</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Tm">Baltimore Ravens</td>
+<td class="gt_row gt_right" headers="W">62</td>
+<td class="gt_row gt_right" headers="L">39</td>
+<td class="gt_row gt_right" headers="T">0</td>
+<td class="gt_row gt_right" headers="TotalDrAV">447</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Tm">Seattle Seahawks</td>
+<td class="gt_row gt_right gt_striped" headers="W">61</td>
+<td class="gt_row gt_right gt_striped" headers="L">40</td>
+<td class="gt_row gt_right gt_striped" headers="T">0</td>
+<td class="gt_row gt_right gt_striped" headers="TotalDrAV">385</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Tm">Pittsburgh Steelers</td>
+<td class="gt_row gt_right" headers="W">60</td>
+<td class="gt_row gt_right" headers="L">40</td>
+<td class="gt_row gt_right" headers="T">1</td>
+<td class="gt_row gt_right" headers="TotalDrAV">347</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Tm">Los Angeles Rams</td>
+<td class="gt_row gt_right gt_striped" headers="W">59</td>
+<td class="gt_row gt_right gt_striped" headers="L">42</td>
+<td class="gt_row gt_right gt_striped" headers="T">0</td>
+<td class="gt_row gt_right gt_striped" headers="TotalDrAV">375</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Tm">San Francisco 49ers</td>
+<td class="gt_row gt_right" headers="W">59</td>
+<td class="gt_row gt_right" headers="L">42</td>
+<td class="gt_row gt_right" headers="T">0</td>
+<td class="gt_row gt_right" headers="TotalDrAV">363</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Tm">Tampa Bay Buccaneers</td>
+<td class="gt_row gt_right gt_striped" headers="W">59</td>
+<td class="gt_row gt_right gt_striped" headers="L">42</td>
+<td class="gt_row gt_right gt_striped" headers="T">0</td>
+<td class="gt_row gt_right gt_striped" headers="TotalDrAV">418</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Tm">Minnesota Vikings</td>
+<td class="gt_row gt_right" headers="W">58</td>
+<td class="gt_row gt_right" headers="L">43</td>
+<td class="gt_row gt_right" headers="T">0</td>
+<td class="gt_row gt_right" headers="TotalDrAV">338</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Tm">Dallas Cowboys</td>
+<td class="gt_row gt_right gt_striped" headers="W">56</td>
+<td class="gt_row gt_right gt_striped" headers="L">44</td>
+<td class="gt_row gt_right gt_striped" headers="T">1</td>
+<td class="gt_row gt_right gt_striped" headers="TotalDrAV">429</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Tm">Miami Dolphins</td>
+<td class="gt_row gt_right" headers="W">54</td>
+<td class="gt_row gt_right" headers="L">47</td>
+<td class="gt_row gt_right" headers="T">0</td>
+<td class="gt_row gt_right" headers="TotalDrAV">338</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Tm" style="background-color: #0076B6; color: #FFFFFF">Detroit Lions</td>
+<td class="gt_row gt_right gt_striped" headers="W" style="background-color: #0076B6; color: #FFFFFF">53</td>
+<td class="gt_row gt_right gt_striped" headers="L" style="background-color: #0076B6; color: #FFFFFF">47</td>
+<td class="gt_row gt_right gt_striped" headers="T" style="background-color: #0076B6; color: #FFFFFF">1</td>
+<td class="gt_row gt_right gt_striped" headers="TotalDrAV" style="background-color: #0076B6; color: #FFFFFF">486</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Tm">Los Angeles Chargers</td>
+<td class="gt_row gt_right" headers="W">53</td>
+<td class="gt_row gt_right" headers="L">48</td>
+<td class="gt_row gt_right" headers="T">0</td>
+<td class="gt_row gt_right" headers="TotalDrAV">415</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Tm">Cincinnati Bengals</td>
+<td class="gt_row gt_right gt_striped" headers="W">50</td>
+<td class="gt_row gt_right gt_striped" headers="L">49</td>
+<td class="gt_row gt_right gt_striped" headers="T">1</td>
+<td class="gt_row gt_right gt_striped" headers="TotalDrAV">452</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Tm">Denver Broncos</td>
+<td class="gt_row gt_right" headers="W">49</td>
+<td class="gt_row gt_right" headers="L">52</td>
+<td class="gt_row gt_right" headers="T">0</td>
+<td class="gt_row gt_right" headers="TotalDrAV">386</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Tm">Indianapolis Colts</td>
+<td class="gt_row gt_right gt_striped" headers="W">49</td>
+<td class="gt_row gt_right gt_striped" headers="L">51</td>
+<td class="gt_row gt_right gt_striped" headers="T">1</td>
+<td class="gt_row gt_right gt_striped" headers="TotalDrAV">399</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Tm">New Orleans Saints</td>
+<td class="gt_row gt_right" headers="W">48</td>
+<td class="gt_row gt_right" headers="L">53</td>
+<td class="gt_row gt_right" headers="T">0</td>
+<td class="gt_row gt_right" headers="TotalDrAV">259</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Tm">New England Patriots</td>
+<td class="gt_row gt_right gt_striped" headers="W">47</td>
+<td class="gt_row gt_right gt_striped" headers="L">54</td>
+<td class="gt_row gt_right gt_striped" headers="T">0</td>
+<td class="gt_row gt_right gt_striped" headers="TotalDrAV">358</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Tm">Cleveland Browns</td>
+<td class="gt_row gt_right" headers="W">45</td>
+<td class="gt_row gt_right" headers="L">56</td>
+<td class="gt_row gt_right" headers="T">0</td>
+<td class="gt_row gt_right" headers="TotalDrAV">271</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Tm">Houston Texans</td>
+<td class="gt_row gt_right gt_striped" headers="W">43</td>
+<td class="gt_row gt_right gt_striped" headers="L">57</td>
+<td class="gt_row gt_right gt_striped" headers="T">1</td>
+<td class="gt_row gt_right gt_striped" headers="TotalDrAV">379</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Tm">Washington Commanders</td>
+<td class="gt_row gt_right" headers="W">43</td>
+<td class="gt_row gt_right" headers="L">57</td>
+<td class="gt_row gt_right" headers="T">1</td>
+<td class="gt_row gt_right" headers="TotalDrAV">336</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Tm">Tennessee Titans</td>
+<td class="gt_row gt_right gt_striped" headers="W">42</td>
+<td class="gt_row gt_right gt_striped" headers="L">59</td>
+<td class="gt_row gt_right gt_striped" headers="T">0</td>
+<td class="gt_row gt_right gt_striped" headers="TotalDrAV">210</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Tm">Atlanta Falcons</td>
+<td class="gt_row gt_right" headers="W">41</td>
+<td class="gt_row gt_right" headers="L">60</td>
+<td class="gt_row gt_right" headers="T">0</td>
+<td class="gt_row gt_right" headers="TotalDrAV">343</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Tm">Chicago Bears</td>
+<td class="gt_row gt_right gt_striped" headers="W">40</td>
+<td class="gt_row gt_right gt_striped" headers="L">61</td>
+<td class="gt_row gt_right gt_striped" headers="T">0</td>
+<td class="gt_row gt_right gt_striped" headers="TotalDrAV">390</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Tm">Jacksonville Jaguars</td>
+<td class="gt_row gt_right" headers="W">39</td>
+<td class="gt_row gt_right" headers="L">62</td>
+<td class="gt_row gt_right" headers="T">0</td>
+<td class="gt_row gt_right" headers="TotalDrAV">438</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Tm">Las Vegas Raiders</td>
+<td class="gt_row gt_right gt_striped" headers="W">39</td>
+<td class="gt_row gt_right gt_striped" headers="L">62</td>
+<td class="gt_row gt_right gt_striped" headers="T">0</td>
+<td class="gt_row gt_right gt_striped" headers="TotalDrAV">247</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Tm">Arizona Cardinals</td>
+<td class="gt_row gt_right" headers="W">38</td>
+<td class="gt_row gt_right" headers="L">63</td>
+<td class="gt_row gt_right" headers="T">0</td>
+<td class="gt_row gt_right" headers="TotalDrAV">262</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Tm">Carolina Panthers</td>
+<td class="gt_row gt_right gt_striped" headers="W">32</td>
+<td class="gt_row gt_right gt_striped" headers="L">69</td>
+<td class="gt_row gt_right gt_striped" headers="T">0</td>
+<td class="gt_row gt_right gt_striped" headers="TotalDrAV">308</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Tm">New York Giants</td>
+<td class="gt_row gt_right" headers="W">32</td>
+<td class="gt_row gt_right" headers="L">68</td>
+<td class="gt_row gt_right" headers="T">1</td>
+<td class="gt_row gt_right" headers="TotalDrAV">346</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left gt_striped" headers="Tm">New York Jets</td>
+<td class="gt_row gt_right gt_striped" headers="W">28</td>
+<td class="gt_row gt_right gt_striped" headers="L">73</td>
+<td class="gt_row gt_right gt_striped" headers="T">0</td>
+<td class="gt_row gt_right gt_striped" headers="TotalDrAV">333</td>
+</tr>
+</tbody><tfoot>
+<tr class="gt_sourcenotes odd">
+<td colspan="5" class="gt_sourcenote"><strong>By:</strong> Mark Dimon | <strong>Source:</strong> Pro Football Reference</td>
+</tr>
+</tfoot>
+
+</table>
+
+</div>
+</div>
+</div>
+<p>The Packers and Lions have had much success in the time period; Green Bay had more than Detroit by a whole ten games, but both have played winning football with their drafted talent.&nbsp;</p>
+<p>Both teams have developed talent in the early and later rounds. The key positions for teams are the offensive skill positions, alongside the offensive line. Without those two groups, there is a team such as the Titans, who have struggled massively during this time period due to the lack of drafted value they added to their team since the 2020 NFL Draft.</p>
+<p>The question is who those players have been for the Lions and the Packers.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gt)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggrepel)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>draft2020 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"2020NFLDraftClass.csv"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">draftyear =</span> <span class="dv">2020</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>draft2021 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"2021NFLDraftClass.csv"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">draftyear =</span> <span class="dv">2021</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>draft2022 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"2022NFLDraftClass.csv"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">draftyear =</span> <span class="dv">2022</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>draft2023 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"2023NFLDraftClass.csv"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">draftyear =</span> <span class="dv">2023</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>draft2024 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"2024NFLDraftClass.csv"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">draftyear =</span> <span class="dv">2024</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>draft2025<span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"2025NFLDraftClass.csv"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">draftyear =</span> <span class="dv">2025</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>bubbledraftedplayers <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(draft2020, draft2021, draft2022, draft2023, draft2024, draft2025)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>bubblechartDrAV <span class="ot">&lt;-</span> bubbledraftedplayers <span class="sc">|&gt;</span> </span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(Tm, Player, DrAV, Rnd, G) <span class="sc">|&gt;</span> </span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">DrAV =</span> <span class="fu">replace_na</span>(DrAV,<span class="dv">0</span>))</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>lions <span class="ot">&lt;-</span> bubblechartDrAV <span class="sc">|&gt;</span> <span class="fu">filter</span>(Tm <span class="sc">==</span> <span class="st">"DET"</span>)</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>packers <span class="ot">&lt;-</span> bubblechartDrAV <span class="sc">|&gt;</span> <span class="fu">filter</span>(Tm <span class="sc">==</span> <span class="st">"GNB"</span>)</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>bestlions <span class="ot">&lt;-</span> lions <span class="sc">|&gt;</span> <span class="fu">filter</span>(DrAV <span class="sc">&gt;</span> <span class="dv">39</span>)</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>bestpackers <span class="ot">&lt;-</span> packers <span class="sc">|&gt;</span> <span class="fu">filter</span>(DrAV <span class="sc">&gt;</span> <span class="dv">39</span>)</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">data=</span>bubblechartDrAV,</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>      <span class="at">x=</span>DrAV,</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>      <span class="at">y=</span>G,</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>      <span class="at">size =</span> Rnd</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">color=</span><span class="st">"grey"</span>,</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha =</span> .<span class="dv">5</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>    <span class="at">data=</span>lions,</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>      <span class="at">x=</span>DrAV,</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>      <span class="at">y=</span>G,</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>      <span class="at">size =</span> Rnd</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>    <span class="at">color=</span> <span class="st">"#0076B6"</span></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(</span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>    <span class="at">data=</span>packers,</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(</span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>      <span class="at">x=</span>DrAV,</span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>      <span class="at">y=</span>G,</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>      <span class="at">size =</span> Rnd</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>    <span class="at">color=</span><span class="st">"darkgreen"</span></span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span> </span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text_repel</span>(</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>    <span class="at">data=</span>bestlions,</span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>      <span class="at">x=</span>DrAV,</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>      <span class="at">y=</span>G,</span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>      <span class="at">label=</span> Player</span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span> </span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text_repel</span>(</span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>    <span class="at">data=</span>bestpackers,</span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(</span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>      <span class="at">x=</span>DrAV,</span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>      <span class="at">y=</span>G,</span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>      <span class="at">label=</span> Player</span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>  )<span class="sc">+</span></span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_size</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="dv">5</span>,<span class="dv">1</span>)) <span class="sc">+</span> </span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>  <span class="fu">guides</span>(</span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>    <span class="at">size=</span><span class="fu">guide_legend</span>(<span class="at">reverse=</span><span class="cn">TRUE</span>)</span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>    <span class="at">x=</span><span class="st">"Approxamte value created for drafted team "</span>, </span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>    <span class="at">y=</span><span class="st">"Games Played"</span>, </span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>    <span class="at">title=</span><span class="st">"The Lions and Packers have taken advantage of their early draft picks"</span>, </span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle=</span><span class="st">"Detroit and Green Bay have both had success in drafting such as Jordan Love and Penei Sewell. "</span>, </span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption=</span><span class="st">"Source: Pro Football Reference | By Mark Dimon"</span></span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span> </span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">13</span>, <span class="at">face =</span> <span class="st">"bold"</span>),</span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">8</span>), </span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.subtitle =</span> <span class="fu">element_text</span>(<span class="at">size=</span><span class="dv">10</span>), </span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title.position =</span> <span class="st">"plot"</span></span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a>  ) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The draft has been the way that almost every talented player has entered the National Football League. All 32 teams have taken very talented college players in each draft. The difference between the successful teams and the failed teams comes down to which players can adapt to the professional game the best, what the team’s development process is, and how good it is.</p>
+<p>The Packers and the Lions have been the best two teams of the current decade, and if the draft success continues for them, then they will continue to be near the top of the league each season.</p>
 
 
 
